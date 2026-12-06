@@ -9,12 +9,12 @@ export default async function Apps() {
   const s = await getSession(); if (!s) redirect("/login");
   const mine = APPS.filter((a) => canAccess(s, a.id));
   return (
-    <div className="min-h-screen">
-      <header className="flex h-14 items-center justify-between border-b border-line bg-surface px-6">
+    <div className="min-h-dvh">
+      <header className="flex h-14 items-center justify-between border-b border-line bg-surface px-4 sm:px-6">
         <span className="font-semibold tracking-tight">PIESYS</span>
-        <div className="flex items-center gap-2"><span className="mr-2 text-muted">{s.org}</span><ThemeToggle /><Logout /></div>
+        <div className="flex items-center gap-2"><span className="mr-2 hidden text-muted sm:inline">{s.org}</span><ThemeToggle /><Logout /></div>
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <h1 className="text-[28px] font-semibold">Good day, {s.name.split(" ")[0]}</h1>
         <p className="mt-1 text-muted">Choose an app to open.</p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

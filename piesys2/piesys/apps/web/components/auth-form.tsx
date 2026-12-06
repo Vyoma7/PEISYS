@@ -23,7 +23,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   }
   const F = ({ n, l, t = "text", ...p }: any) => (<label className="block"><span className="mb-1 block text-xs font-medium text-muted">{l}</span><input name={n} type={t} required className="input" {...p} /></label>);
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1fr_480px]">
+    <main className="grid min-h-dvh lg:grid-cols-[1fr_480px]">
       <section className="hidden flex-col justify-between border-r border-line p-12 lg:flex">
         <div className="text-lg font-semibold tracking-tight">PIESYS</div>
         <div className="max-w-md"><h2 className="text-3xl font-semibold leading-tight">One platform for every part of the business.</h2>
@@ -34,7 +34,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         <div className="absolute right-4 top-4"><ThemeToggle /></div>
         <form onSubmit={submit} className="w-full max-w-sm space-y-4">
           <div><h1 className="text-[26px] font-semibold">{c.title}</h1><p className="mt-1 text-muted">{c.sub}</p></div>
-          {mode === "signup" && <div className="grid grid-cols-2 gap-3"><F n="name" l="Full name" autoComplete="name" /><F n="org" l="Organization" /></div>}
+          {mode === "signup" && <div className="grid gap-3 sm:grid-cols-2"><F n="name" l="Full name" autoComplete="name" /><F n="org" l="Organization" /></div>}
           <F n="email" l="Work email" t="email" autoComplete="email" defaultValue={mode === "login" ? "superadmin@piesys.com" : ""} />
           {mode !== "forgot" && <F n="password" l="Password" t="password" autoComplete={mode === "login" ? "current-password" : "new-password"} />}
           {mode === "login" && <div className="text-right"><Link href="/forgot-password" className="text-orchid hover:underline">Forgot password?</Link></div>}

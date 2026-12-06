@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
 type Cell = string | number;
@@ -7,7 +8,7 @@ const tone = (s: string) =>
   /^(healthy|approved|received|active|paid|completed|enabled|posted|on track)/i.test(s) ? "text-jade bg-jade/10"
   : /^(rejected|out of stock|cancelled|overdue|suspended|failed|critical)/i.test(s) ? "text-danger bg-danger/10"
   : /^(pending|draft|low|in transit|partial|review|disabled)/i.test(s) ? "text-warn bg-warn/10" : "text-muted bg-line/50";
-export function DataTable({ cols, rows }: { cols: string[]; rows: Cell[][] }) {
+export function DataTable({ cols, rows, base }: { cols: string[]; rows: Cell[][]; base?: string }) {
   const kind = (c: string) => (c.endsWith("#") ? "n" : c.endsWith("₹") ? "m" : c.endsWith("!") ? "s" : "t");
   const label = (c: string) => (kind(c) === "t" ? c : c.slice(0, -1));
   const si = cols.findIndex((c) => kind(c) === "s");
@@ -20,8 +21,8 @@ export function DataTable({ cols, rows }: { cols: string[]; rows: Cell[][] }) {
   }, [rows, q, f, sort, si]);
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-64"><Search className="absolute left-2.5 top-2.5 size-4 text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} className="input pl-8" placeholder="Filter rows" aria-label="Filter rows" /></div>
+      <div className="no-print flex flex-wrap items-center gap-2">
+        <div className="relative w-full sm:w-64"><Search className="absolute left-2.5 top-2.5 size-4 text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} className="input pl-8" placeholder="Filter rows" aria-label="Filter rows" /></div>
         {opts.map((o) => (<button key={o} onClick={() => setF(o)} className={`rounded-full border px-3 py-1 text-xs transition-colors duration-150 ${f === o ? "border-orchid bg-orchid/10 text-orchid" : "border-line text-muted hover:text-ink"}`}>{o}</button>))}
         <span className="num ml-auto text-xs text-muted">{data.length} of {rows.length}</span>
       </div>
@@ -34,7 +35,7 @@ export function DataTable({ cols, rows }: { cols: string[]; rows: Cell[][] }) {
           <tbody>{data.map((r, ri) => (<tr key={ri} className="border-t border-line transition-colors duration-150 hover:bg-line/30">
             {r.map((v, i) => { const k = kind(cols[i]); return (
               <td key={i} className={`p-3 ${k === "n" || k === "m" ? "num text-right" : ""} ${i === 0 ? "font-medium" : ""}`}>
-                {k === "m" ? inr(Number(v)) : k === "s" ? <span className={`rounded-full px-2 py-0.5 text-xs ${tone(String(v))}`}>{v}</span> : v}</td>); })}</tr>))}
+                {k === "m" ? inr(Number(v)) : k === "s" ? <span className={`rounded-full px-2 py-0.5 text-xs ${tone(String(v))}`}>{v}</span> : i === 0 && base ? <Link href={`${base}/${encodeURIComponent(String(v))}`} className="text-orchid hover:underline">{v}</Link> : v}</td>); })}</tr>))}
             {!data.length && <tr><td colSpan={cols.length} className="p-8 text-center text-muted">Nothing matches your filters.</td></tr>}</tbody>
         </table>
       </div>

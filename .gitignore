@@ -1,45 +1,42 @@
-### Windows
-# Windows thumbnail cache files
+@'
+node_modules/
+.pnpm-store/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+apps/api/bin/
+apps/api/tmp/
+*.exe
+*.test
+*.out
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+pgdata/
+*.sqlite
+*.db
+uploads/
+*.log
+npm-debug.log*
+pnpm-debug.log*
 Thumbs.db
-
-# Folder config file
+ehthumbs.db
 [Dd]esktop.ini
-
-# Recycle Bin used on file shares
 $RECYCLE.BIN/
-
-# Windows shortcuts
 *.lnk
-
-### VisualStudio
-# User-specific files
+.DS_Store
+*~
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.vs/
 *.suo
 *.user
-
-# Build results
-[Dd]ebug/
-[Rr]elease/
-x64/
-x86/
-[Ww][Ii][Nn]32/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-[Bb]in/
-[Oo]bj/
-
-# Visual Studio cache/options directory
-.vs/
-
-# MSTest test Results
-[Tt]est[Rr]esult*/
-[Bb]uild[Ll]og.*
-
-# NuGet
-*.nupkg
-**/[Pp]ackages/*
-!**/[Pp]ackages/build/
-*.nuget.props
-*.nuget.targets
-
-# Publish Web Output
-*.[Pp]ublish.xml
+'@ | Set-Content .gitignore -Encoding utf8

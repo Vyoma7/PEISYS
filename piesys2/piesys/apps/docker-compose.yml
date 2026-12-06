@@ -5,7 +5,7 @@ services:
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U piesys"], interval: 3s, retries: 10 }
   api:
-    build: ./apps/api
+    build: ./api
     depends_on: { db: { condition: service_healthy } }
     environment:
       DATABASE_URL: postgres://piesys:piesys@db:5432/piesys?sslmode=disable

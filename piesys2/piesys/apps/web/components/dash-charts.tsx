@@ -7,10 +7,10 @@ const tip = { contentStyle: { background: "rgb(var(--surface))", border: "1px so
 const Box = ({ t, sub, children }: any) => (<div className="rounded-lg border border-line bg-surface p-4"><div className="text-sm font-medium">{t}</div><div className="mb-2 text-xs text-muted">{sub}</div><div className="h-52">{children}</div></div>);
 export function DashCharts() {
   return (<div className="grid gap-3 lg:grid-cols-2">
-    <Box t="Sales, last 7 days" sub="₹ lakh">
+    <Box t="Sales, last 7 days" sub="₹ lakh · sample data">
       <ResponsiveContainer><AreaChart data={SALES}><CartesianGrid stroke="rgb(var(--line))" vertical={false} /><XAxis dataKey="d" tick={tick} axisLine={false} tickLine={false} /><YAxis tick={tick} axisLine={false} tickLine={false} width={28} />
         <Tooltip {...tip} formatter={(v) => [`₹${v}L`, "Sales"]} /><Area dataKey="v" stroke="rgb(var(--orchid))" fill="rgb(var(--orchid))" fillOpacity={0.12} strokeWidth={2} /></AreaChart></ResponsiveContainer></Box>
-    <Box t="Purchases vs sales" sub="₹ lakh per month">
+    <Box t="Purchases vs sales" sub="₹ lakh per month · sample data">
       <ResponsiveContainer><BarChart data={PB}><CartesianGrid stroke="rgb(var(--line))" vertical={false} /><XAxis dataKey="m" tick={tick} axisLine={false} tickLine={false} /><YAxis tick={tick} axisLine={false} tickLine={false} width={28} />
         <Tooltip {...tip} /><Bar dataKey="p" name="Purchases" fill="rgb(var(--berry))" radius={[3, 3, 0, 0]} /><Bar dataKey="s" name="Sales" fill="rgb(var(--jade))" radius={[3, 3, 0, 0]} /></BarChart></ResponsiveContainer></Box>
   </div>);

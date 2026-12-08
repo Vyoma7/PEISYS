@@ -212,6 +212,7 @@ func main() {
 	}
 	a := &app{db: pool, secure: os.Getenv("COOKIE_SECURE") == "true", dummy: hashPW("dummy-password")}
 	a.seed(ctx)
+	a.seedDemo(ctx)
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID, middleware.RealIP, middleware.Recoverer, middleware.Timeout(15*time.Second))
 	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
@@ -221,6 +222,12 @@ func main() {
 		r.Post("/signup", a.signup)
 		r.Get("/me", a.me)
 	})
+	r.With(a.auth("products:read")).Get("/v1/products", a.listProducts)
+	r.With(a.auth("products:write")).Post("/v1/products", a.createProduct)
+	r.With(a.auth("warehouses:read")).Get("/v1/warehouses", a.listWarehouses)
+	r.With(a.auth("warehouses:write")).Post("/v1/warehouses", a.createWarehouse)
+	r.With(a.auth("stock:read")).Get("/v1/stock", a.listStock)
+	r.With(a.auth("stock:write")).Post("/v1/stock/movements", a.move)
 	addr := os.Getenv("ADDR")
 	if addr == "" {
 		addr = ":8080"

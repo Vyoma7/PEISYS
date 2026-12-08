@@ -4,6 +4,7 @@ import { Search, LayoutDashboard, Package, Receipt, CheckSquare, FileUp } from "
 import { canAccess, getSession } from "@/lib/session";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Logout } from "@/components/logout";
+import { GlobalSearch } from "@/components/global-search";
 import { Sidebar, MobileMenu } from "@/components/sidebar";
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const s = await getSession(); if (!s) redirect("/login"); if (!canAccess(s, "store")) redirect("/apps");
@@ -13,7 +14,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <div className="min-w-0 flex-1">
         <header className="no-print flex h-14 items-center gap-2 border-b border-line bg-surface px-3 sm:px-6">
           <MobileMenu />
-          <div className="relative min-w-0 max-w-sm flex-1"><Search className="absolute left-2.5 top-2.5 size-4 text-muted" /><input className="input pl-8" placeholder="Search products, orders, suppliers" aria-label="Search" /></div>
+          <GlobalSearch />
           <div className="ml-auto flex items-center gap-1"><ThemeToggle /><Logout /></div>
         </header>
         <main className="mx-auto w-full max-w-[1600px] p-4 pb-24 sm:p-6 md:pb-6">{children}</main>

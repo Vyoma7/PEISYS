@@ -10,7 +10,7 @@ export default async function Detail({ params }: { params: Promise<{ section: st
   const val = (c: string, v: string | number) => (c.endsWith("₹") ? "₹" + Number(v).toLocaleString("en-IN") : String(v));
   return (<div className="space-y-5">
     <Link href={`/store/${section}`} className="no-print inline-flex items-center gap-1 text-muted hover:text-ink"><ArrowLeft className="size-4" />{m.title}</Link>
-    <div className="flex items-center justify-between"><h1 className="text-[26px] font-semibold">{key}</h1><PrintButton /></div>
+    <div className="flex items-center justify-between"><h1 className="text-[26px] font-semibold">{key}</h1>{section === "purchase-orders" && <PrintButton />}</div>
     <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {m.cols.map((c, i) => (<div key={c} className="bg-surface p-4"><dt className="text-xs text-muted">{lab(c)}</dt><dd className="num mt-1 break-words font-medium">{val(c, row[i])}</dd></div>))}</dl>
     <section className="rounded-lg border border-line bg-surface p-4"><h2 className="mb-2 text-sm font-medium">Activity</h2>

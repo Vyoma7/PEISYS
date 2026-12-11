@@ -7,7 +7,8 @@ html,body{overflow-x:clip}
 body{@apply bg-bg text-ink font-sans text-[13px] antialiased}
 .num{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid rgb(var(--orchid));outline-offset:2px}
-.input{@apply w-full rounded-md border border-line bg-surface px-3 py-2 text-[13px] transition-colors duration-150 placeholder:text-muted focus:border-orchid}
+.input{@apply w-full rounded-md border border-line bg-surface px-3 py-2 text-[13px] transition-colors duration-150 placeholder:text-muted}
+.input.pl-9{padding-left:2.25rem}.input.pl-8{padding-left:2rem}
 .btn{@apply inline-flex items-center justify-center gap-2 rounded-md bg-orchid px-3 py-2 text-[13px] font-medium text-white transition-opacity duration-150 hover:opacity-90 disabled:opacity-50}
 .dark .btn{@apply text-[#211D29]}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

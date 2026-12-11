@@ -13,4 +13,4 @@ async function proxy(req: NextRequest, { params }: { params: Promise<{ path: str
     return new NextResponse(body, { status: r.status, headers: { "Content-Type": "application/json" } });
   } catch { return NextResponse.json({ error: "Can't reach the API. Is it running on " + API + "?" }, { status: 502 }); }
 }
-export { proxy as GET, proxy as POST };
+export { proxy as GET, proxy as POST, proxy as PUT };

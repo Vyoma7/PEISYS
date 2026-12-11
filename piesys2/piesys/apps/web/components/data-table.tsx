@@ -23,7 +23,7 @@ export function DataTable({ cols, rows, base }: { cols: string[]; rows: Cell[][]
     <div className="space-y-3">
       <div className="no-print flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-64"><Search className="absolute left-2.5 top-2.5 size-4 text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} className="input pl-8" placeholder="Filter rows" aria-label="Filter rows" /></div>
-        {opts.map((o) => (<button key={o} onClick={() => setF(o)} className={`rounded-full border px-3 py-1 text-xs transition-colors duration-150 ${f === o ? "border-orchid bg-orchid/10 text-orchid" : "border-line text-muted hover:text-ink"}`}>{o}</button>))}
+        {opts.map((o) => (<button key={o} onClick={() => setF(o)} className={`rounded-full border px-3 py-1 text-xs transition-colors duration-150 ${f === o ? "border-line bg-line/50 text-ink" : "border-line text-muted hover:text-ink"}`}>{o}</button>))}
         <span className="num ml-auto text-xs text-muted">{data.length} of {rows.length}</span>
       </div>
       <div className="overflow-x-auto rounded-lg border border-line bg-surface">

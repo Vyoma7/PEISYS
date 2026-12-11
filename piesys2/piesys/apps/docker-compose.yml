@@ -11,5 +11,6 @@ services:
       DATABASE_URL: postgres://piesys:piesys@db:5432/piesys?sslmode=disable
       SEED_ADMIN_EMAIL: superadmin@piesys.com
       SEED_ADMIN_PASSWORD: Piesys@123   # dev only, change it
+      SUPPLIER_DATA_KEY: ${SUPPLIER_DATA_KEY:-}  # base64-encoded 32-byte key; required for bank details
     ports: ["8080:8080"]
 volumes: { pgdata: {} }

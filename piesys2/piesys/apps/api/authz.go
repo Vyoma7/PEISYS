@@ -15,9 +15,12 @@ var rolePerms = map[string][]string{
 	"super_admin":       {"*"},
 	"org_admin":         {"*"},
 	"inventory_manager": {"products:read", "products:write", "stock:read", "stock:write", "warehouses:read"},
-	"store_manager":     {"products:read", "products:write", "stock:read", "stock:write", "warehouses:read", "warehouses:write"},
-	"warehouse_manager": {"products:read", "stock:read", "stock:write", "warehouses:read"},
-	"auditor":           {"products:read", "stock:read", "warehouses:read"},
+	"procurement_officer": {"products:read", "warehouses:read", "procurement:read", "procurement:write", "suppliers:read", "suppliers:write", "sales:read"},
+	"sales_executive": {"products:read", "warehouses:read", "stock:read", "sales:read", "sales:write"},
+	"store_manager":     {"products:read", "products:write", "stock:read", "stock:write", "warehouses:read", "warehouses:write", "procurement:read", "procurement:write", "procurement:approve", "suppliers:read", "suppliers:write", "suppliers:approve", "suppliers:admin", "sales:read", "sales:write", "sales:approve"},
+	"warehouse_manager": {"products:read", "stock:read", "stock:write", "warehouses:read", "procurement:read", "suppliers:read"},
+	"accountant":        {"products:read", "warehouses:read", "procurement:read", "suppliers:read", "suppliers:bank:read", "suppliers:bank:write", "sales:read"},
+	"auditor":           {"products:read", "stock:read", "warehouses:read", "procurement:read", "suppliers:read", "sales:read"},
 }
 
 func can(role, perm string) bool {

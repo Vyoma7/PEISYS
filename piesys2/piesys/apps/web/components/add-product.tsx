@@ -76,7 +76,7 @@ export function AddProductModal({ open, onClose, onSaved, existingSkus }: { open
   function saveProduct() {
     const sku = values.sku.trim();
     if (existingSkus.some((existing) => existing.toLowerCase() === sku.toLowerCase())) { setErr("A product with this SKU already exists."); setActive(0); return; }
-    const details = { ...values, product_id: `PRD-${crypto.randomUUID().toUpperCase()}`, product_version: "1" };
+    const details: Record<string, string> = { ...values, product_id: `PRD-${crypto.randomUUID().toUpperCase()}`, product_version: "1" };
     const price = Number(details.selling_price || 0), cost = Number(details.standard_cost || 0), gst = Number((details.gst_rate || "0").replace("%", "")), reorder = Number(details.reorder_level || 0);
     const image_names = [details.product_image, details.additional_images, details.product_photographs].filter(Boolean).join(", ").split(", ").filter(Boolean);
     onSaved({ id: details.product_id, sku, name: values.name.trim(), short_name: values.short_name || "", description: values.description || "", type: values.product_type, category: values.main_category || "", hsn: values.hsn_sac_code || "", gst_rate: gst, unit: values.primary_unit || "pcs", cost_paise: Math.round(cost * 100), price_paise: Math.round(price * 100), reorder_level: reorder, status: values.status.toLowerCase(), on_hand: 0, tags: (values.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean), notes: values.notes || "", version: 1, image_names, details });

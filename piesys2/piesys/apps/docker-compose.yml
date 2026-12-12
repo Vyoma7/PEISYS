@@ -12,7 +12,7 @@ services:
       SEED_ADMIN_EMAIL: superadmin@piesys.com
       SEED_ADMIN_PASSWORD: Piesys@123   # dev only, change it
       SUPPLIER_DATA_KEY: ${SUPPLIER_DATA_KEY:-}  # base64-encoded 32-byte key; required for bank details
-    ports: ["8080:8080"]
+    ports: ["127.0.0.1:8080:8080"]
   web:
     build: ./web
     depends_on:
@@ -21,7 +21,7 @@ services:
     environment:
       API_URL: http://api:8080
       PORT: 3000
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 10s

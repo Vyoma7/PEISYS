@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
+import { ProfileAvatar } from "./profile-avatar";
 type Cell = string | number;
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const tone = (s: string) =>
@@ -35,7 +36,7 @@ export function DataTable({ cols, rows, base }: { cols: string[]; rows: Cell[][]
           <tbody>{data.map((r, ri) => (<tr key={ri} className="border-t border-line transition-colors duration-150 hover:bg-line/30">
             {r.map((v, i) => { const k = kind(cols[i]); return (
               <td key={i} className={`p-3 ${k === "n" || k === "m" ? "num text-right" : ""} ${i === 0 ? "font-medium" : ""}`}>
-                {k === "m" ? inr(Number(v)) : k === "s" ? <span className={`rounded-full px-2 py-0.5 text-xs ${tone(String(v))}`}>{v}</span> : i === 0 && base ? <Link href={`${base}/${encodeURIComponent(String(v))}`} className="text-orchid hover:underline">{v}</Link> : v}</td>); })}</tr>))}
+                {k === "m" ? inr(Number(v)) : k === "s" ? <span className={`rounded-full px-2 py-0.5 text-xs ${tone(String(v))}`}>{v}</span> : cols[i] === "Employee" ? <span className="inline-flex items-center gap-2"><ProfileAvatar name={String(v)} size="sm"/>{v}</span> : i === 0 && base ? <Link href={`${base}/${encodeURIComponent(String(v))}`} className="text-orchid hover:underline">{v}</Link> : v}</td>); })}</tr>))}
             {!data.length && <tr><td colSpan={cols.length} className="p-8 text-center text-muted">Nothing matches your filters.</td></tr>}</tbody>
         </table>
       </div>

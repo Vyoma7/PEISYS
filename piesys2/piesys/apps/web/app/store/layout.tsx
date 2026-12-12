@@ -15,7 +15,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <header className="no-print flex h-14 items-center gap-2 border-b border-line bg-surface px-3 sm:px-6">
           <MobileMenu />
           <GlobalSearch />
-          <div className="ml-auto flex items-center gap-1"><ThemeToggle /><Logout /></div>
+          <div className="ml-auto flex items-center gap-1"><ThemeToggle /><Logout name={s.name} /></div>
         </header>
         <main className="mx-auto w-full max-w-[1600px] p-4 pb-24 sm:p-6 md:pb-6">{children}</main>
         <nav aria-label="Primary" className="no-print fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-line bg-surface pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">

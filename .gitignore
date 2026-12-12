@@ -1,42 +1,18 @@
-@'
+# Node dependencies
 node_modules/
-.pnpm-store/
+
+# Next.js build output
 .next/
+.next-dev/
 out/
-.vercel/
-*.tsbuildinfo
 next-env.d.ts
-coverage/
-playwright-report/
-test-results/
-apps/api/bin/
-apps/api/tmp/
-*.exe
-*.test
-*.out
+*.tsbuildinfo
+
+# Local environment files
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-pgdata/
-*.sqlite
-*.db
-uploads/
+
+# Logs and OS files
 *.log
-npm-debug.log*
-pnpm-debug.log*
-Thumbs.db
-ehthumbs.db
-[Dd]esktop.ini
-$RECYCLE.BIN/
-*.lnk
 .DS_Store
-*~
-.vscode/*
-!.vscode/extensions.json
-.idea/
-.vs/
-*.suo
-*.user
-'@ | Set-Content .gitignore -Encoding utf8

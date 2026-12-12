@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Circle, X } from "lucide-react";
+import { ProfileAvatar } from "./profile-avatar";
 type Step = { who: string; role: string; s: "done" | "current" | "todo" };
 type Req = { id: string; type: string; by: string; dept: string; date: string; amt: number; why: string; status: string; chain: Step[]; log: string[] };
 const S = (...a: [string, string, Step["s"]][]): Step[] => a.map(([who, role, s]) => ({ who, role, s }));
@@ -22,13 +23,13 @@ export function Approvals() {
   return (<div className="space-y-4"><div><h1 className="text-[26px] font-semibold">Approvals</h1><p className="text-muted">Every request that needs a decision, in one inbox.</p></div>
     <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
       <ul className="divide-y divide-line rounded-lg border border-line bg-surface">{reqs.map((x) => (<li key={x.id}><button onClick={() => { setSel(x.id); setErr(false); }} className={`w-full p-3 text-left transition-colors duration-150 hover:bg-line/30 ${x.id === sel ? "bg-orchid/10" : ""}`}>
-        <div className="flex justify-between"><span className="font-medium">{x.id}</span><span className={`rounded-full px-2 py-0.5 text-xs ${tone(x.status)}`}>{x.status}</span></div><div className="text-xs text-muted">{x.type} · {x.by}</div></button></li>))}</ul>
+        <div className="flex justify-between"><span className="font-medium">{x.id}</span><span className={`rounded-full px-2 py-0.5 text-xs ${tone(x.status)}`}>{x.status}</span></div><div className="flex items-center gap-1.5 text-xs text-muted">{x.type} · <ProfileAvatar name={x.by} size="sm"/>{x.by}</div></button></li>))}</ul>
       <section className="space-y-4 rounded-lg border border-line bg-surface p-5">
-        <div><h2 className="text-lg font-semibold">{r.id} · {r.type}</h2><p className="text-muted">{r.by} · {r.dept} · {r.date}</p></div>
+        <div><h2 className="text-lg font-semibold">{r.id} · {r.type}</h2><p className="mt-2 flex items-center gap-2 text-muted"><ProfileAvatar name={r.by} size="sm"/>{r.by} · {r.dept} · {r.date}</p></div>
         <div className="num text-2xl font-semibold">₹{r.amt.toLocaleString("en-IN")}</div><p>{r.why}</p>
         <ol className="space-y-3 border-l border-line pl-4">{r.chain.map((c) => (<li key={c.who + c.role} className="relative">
           <span className={`absolute -left-[25px] grid size-4 place-items-center rounded-full ${c.s === "done" ? "bg-jade text-white" : c.s === "current" ? "bg-warn text-white" : "bg-line"}`}>{c.s === "done" ? <Check className="size-3" /> : <Circle className="size-2" />}</span>
-          <div className="font-medium">{c.who}</div><div className="text-xs text-muted">{c.role} · {c.s === "done" ? "Approved" : c.s === "current" ? "Waiting" : "Not started"}</div></li>))}</ol>
+          <div className="flex items-center gap-2"><ProfileAvatar name={c.who} size="sm"/><span className="font-medium">{c.who}</span></div><div className="ml-9 text-xs text-muted">{c.role} · {c.s === "done" ? "Approved" : c.s === "current" ? "Waiting" : "Not started"}</div></li>))}</ol>
         {r.log.map((l, i) => <p key={i} className="rounded-md bg-line/40 p-2 text-muted">{l}</p>)}
         {r.status === "Pending" && <div className="space-y-2"><textarea value={note} onChange={(e) => { setNote(e.target.value); setErr(false); }} className="input" rows={2} placeholder="Comment (required to reject or request changes)" aria-label="Comment" />
           {err && <p role="alert" className="text-xs text-danger">Add a comment first.</p>}
